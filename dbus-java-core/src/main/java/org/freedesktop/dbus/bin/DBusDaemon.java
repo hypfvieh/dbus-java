@@ -136,6 +136,20 @@ public class DBusDaemon extends Thread implements Closeable {
         }
     }
 
+    /**
+     * Starts the daemon's thread, marking the daemon running first.
+     * <p>
+     * Connections may be added ({@link #addSock(TransportConnection)}) as soon as this returns, before the thread
+     * itself runs: their reader threads and the {@link EmbeddedDBusDaemon} accept loop stop as soon as
+     * {@link #isRunning()} is false, so it must not be false in between.
+     * </p>
+     */
+    @Override
+    public void start() {
+        run.set(true);
+        super.start();
+    }
+
     @Override
     public void run() {
         run.set(true);
