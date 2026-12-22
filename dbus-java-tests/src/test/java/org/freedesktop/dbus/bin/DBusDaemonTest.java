@@ -7,11 +7,6 @@ import java.util.concurrent.CountDownLatch;
 
 class DBusDaemonTest extends AbstractBaseTest {
 
-    /**
-     * The daemon must report running as soon as {@link DBusDaemon#start()} returns, even while its thread has not run
-     * yet: {@link EmbeddedDBusDaemon} accepts a client right after starting the daemon and stops accepting (closing that
-     * client's connection) when the daemon does not report running.
-     */
     @Test
     void testRunningAsSoonAsStarted() throws InterruptedException {
         // never released: the thread waits here until close() interrupts it, so it never gets to run the daemon
