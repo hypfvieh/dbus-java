@@ -15,13 +15,13 @@
 
     <properties>
         <!-- Dependency versions -->
-        <junit6.version>6.0.1</junit6.version>
-        <pmd.version>7.27.0</pmd.version>
-        <checkstyle.version>12.3.0</checkstyle.version>
-        <logback.version>1.5.35</logback.version>
-        <slf4j.version>2.0.17</slf4j.version>
-        <jnr-unixsocket.version>0.38.24</jnr-unixsocket.version>
-        <junixsocket.version>2.10.1</junixsocket.version>
+        <junit6.version>6.1.3</junit6.version>
+        <pmd.version>7.30.0</pmd.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
+        <logback.version>1.6.10</logback.version>
+        <slf4j.version>2.0.20</slf4j.version>
+        <jnr-unixsocket.version>0.39.10</jnr-unixsocket.version>
+        <junixsocket.version>2.11.1</junixsocket.version>
 
         <!-- only for example code -->
         <java.utils.version>1.2.2</java.utils.version>

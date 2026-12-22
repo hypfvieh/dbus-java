@@ -4,8 +4,10 @@
 # dbus-java
  - Legacy 4.x: [![Maven Central](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=4&color=%2300AA00)](https://search.maven.org/search?q=g:com.github.hypfvieh%20AND%20a:dbus-java-core%20AND%20v:4*)
  - Javadoc 4.x: [![Javadoc](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=4&label=javadoc)](https://javadoc.io/doc/com.github.hypfvieh/dbus-java-core)
- - Current 5.x: [![Maven Central](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=5&color=%2300AA00)](https://search.maven.org/search?q=g:com.github.hypfvieh%20AND%20a:dbus-java-core%20AND%20v:5*)
+ - Legacy 5.x: [![Maven Central](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=5&color=%2300AA00)](https://search.maven.org/search?q=g:com.github.hypfvieh%20AND%20a:dbus-java-core%20AND%20v:5*)
  - Javadoc 5.x: [![Javadoc](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=5&label=javadoc)](https://javadoc.io/doc/com.github.hypfvieh/dbus-java-core)
+ - Current 6.x: [![Maven Central](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=6&color=%2300AA00)](https://search.maven.org/search?q=g:com.github.hypfvieh%20AND%20a:dbus-java-core%20AND%20v:6*)
+ - Javadoc 6.x: [![Javadoc](https://img.shields.io/maven-central/v/com.github.hypfvieh/dbus-java-core?versionPrefix=6&label=javadoc)](https://javadoc.io/doc/com.github.hypfvieh/dbus-java-core)
  - Site: [Maven Site](https://hypfvieh.github.io/dbus-java/)
 
 Improved version of [Java-DBus library provided by freedesktop.org](https://dbus.freedesktop.org/doc/dbus-java/) with support for Java 21+.
@@ -26,11 +28,10 @@ If you plan to update to a newer version, please check the update guides below.
 | 2.7.x           | JDK 8          | EOL | First forked version with some minor fixes  |
 | 3.x.x           | JDK 8          | EOL | General overhaul version                    |
 | 4.x.x           | JDK 11         | EOL | First version using newer JDK and features (java modules), introduced new artifact names and split between core library and transports|
-| 5.x.x           | JDK 17         | SSP | Lots of cleanups, helper methods and better testing, usage of new JDK features (sealed classes) |
+| 5.x.x           | JDK 17         | EOL | Lots of cleanups, helper methods and better testing, usage of new JDK features (sealed classes) |
 | 6.x.x           | JDK 21         | Fully supported | Current version |
 
 *EOL* -> End-Of-Life, no longer supported - no bugfixes, no security updates! <br>
-*SSP* -> Sunset-Period, smaller bugfixes/security fixes only - support will end approx. Winter 2026
 
 ### How to use file descriptors?
 In DBus-Java version below < 4.3.1 file descriptor usage was not supported out of the box and required a third party libary (see below).
@@ -81,9 +82,8 @@ The library will remain open source and MIT licensed and can still be used, fork
    - **Removed** all methods, members and classes marked as deprecated
    - Update JUnit to Version 6
    - Remove `throws IOException` from `AbstractConnectionBase.close()` ([#287](https://github.com/hypfvieh/dbus-java/issues/287))
-   - Support usage of `Struct`s as return value (as alternative to `Tuple` with generics) (based on discussion in #285)
    - Updated dependencies and plugins
-   - Added support to use `Struct` datatypes as return values instead of `Tuple`#
+   - Added support to use `Struct` datatypes as return values instead of `Tuple` (based on discussion in #285)
       - Before this change, only `Tuple` based classes could be returned when multiple values were need as result of a method call
       - this leads to very long definitions of classes in diamond operators (e.g., `GetCurrentStateTuple<UInt32, List<GetCurrentStateMonitorsStruct>, List<GetCurrentStateLogicalMonitorsStruct>, Map<String, Variant<?>>>`)
       - with this change, you can also create Structs and use them as return value having something like `GetCurrentStateStruct` instead of using the long Tuple-name
@@ -95,9 +95,11 @@ The library will remain open source and MIT licensed and can still be used, fork
      - default remains native threads on all executors
    - Fixed possible NullPointerException in SASL auth ([#294](https://github.com/hypfvieh/dbus-java/issues/294))
    - Fixed SASL authentication issue when running in server mode in combination with unix sockets ([#298](https://github.com/hypfvieh/dbus-java/issues/298))
-   - Fixed various issues with `InterfaceCodeGenerator` ([#302](https://github.com/hypfvieh/dbus-java/issues/302), [#303](https://github.com/hypfvieh/dbus-java/issues/303), [#304], (https://github.com/hypfvieh/dbus-java/issues/304), [#306](https://github.com/hypfvieh/dbus-java/issues/306)
+   - Fixed various issues with `InterfaceCodeGenerator` ([#302](https://github.com/hypfvieh/dbus-java/issues/302), [#303](https://github.com/hypfvieh/dbus-java/issues/303), [#304](https://github.com/hypfvieh/dbus-java/issues/304), [#306](https://github.com/hypfvieh/dbus-java/issues/306))
    - Refactoring and overhaul of `InterfaceCodeGenerator` to improve code, reduce duplications and allow easier fixing/extending
-   - Added support for interactive authorization ([#PR313](https://github.com/hypfvieh/dbus-java/issues/313)), thanks to ([unfamiliarS](https://github.com/unfamiliarS)
+   - Added support for interactive authorization ([#PR313](https://github.com/hypfvieh/dbus-java/issues/313)), thanks to ([unfamiliarS](https://github.com/unfamiliarS))
+   - Fixed possible race condition in `DBusDaemon` ([#PR318](https://github.com/hypfvieh/dbus-java/issues/318))
+   - POM and project improvements ([#PR317](https://github.com/hypfvieh/dbus-java/issues/317), [#PR316](https://github.com/hypfvieh/dbus-java/issues/316))
    - **AI assisted improvements** (the following changes were developed with AI assistance):
       - Added `Monitoring`/`BecomeMonitor` as a runtime mode: `DBusConnection.becomeMonitor(List<DBusMatchRule>, DBusMonitorHandler)` delivers raw copies of the bus traffic; the `EmbeddedDBusDaemon` now mirrors traffic to monitor connections (eavesdropping intentionally omitted as it is deprecated by the specification)
       - Added automatic server-side `ObjectManager` handling: `GetManagedObjects` is answered from the exported sub-tree and `InterfacesAdded`/`InterfacesRemoved` are emitted automatically; opt out with `withManualObjectManager(true)` or export a ready-made one via `exportObjectManager(path)`

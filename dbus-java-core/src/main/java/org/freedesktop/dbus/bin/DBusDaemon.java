@@ -445,8 +445,6 @@ public class DBusDaemon extends Thread implements Closeable {
             addr = TransportBuilder.createDynamicSession("TCP", true);
         }
 
-        BusAddress address = BusAddress.of(addr);
-
         // print address to stdout
         if (printaddress) {
             System.out.println(addr);
@@ -470,6 +468,8 @@ public class DBusDaemon extends Thread implements Closeable {
         if (null != pidfile) {
             saveFile(System.getProperty("Pid"), pidfile);
         }
+
+        BusAddress address = BusAddress.of(addr);
 
         // start the daemon
         LOGGER.info("Binding to {}", addr);
